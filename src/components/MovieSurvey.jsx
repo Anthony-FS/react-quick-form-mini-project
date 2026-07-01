@@ -8,12 +8,13 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import SurveyCard from "@/components/SurveyCard"
 import movies from "@/data/movies"
 import validateForm from "@/utils/validation"
+import "./MovieSurvey.css"
 
 function FieldLabel({ htmlFor, children, required = false }) {
   return (
-    <label htmlFor={htmlFor} className="text-sm font-medium text-slate-800">
+    <label htmlFor={htmlFor} className="survey-label">
       {children}
-      {required && <span className="text-red-500"> *</span>}
+      {required && <span className="survey-label__required"> *</span>}
     </label>
   )
 }
@@ -52,8 +53,8 @@ function MovieSurvey() {
 
   return !submitSuccess ? (
     <SurveyCard>
-      <form onSubmit={handleSubmit} className="flex flex-col gap-5 p-6">
-        <div className="flex flex-col gap-2">
+      <form onSubmit={handleSubmit} className="survey-form">
+        <div className="survey-field">
           <FieldLabel htmlFor="name" required>
             Name:
           </FieldLabel>
@@ -64,14 +65,12 @@ function MovieSurvey() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             aria-invalid={!!errors.name}
-            className="h-10 border-slate-200 bg-white"
+            className="survey-input"
           />
-          {errors.name && (
-            <p className="text-sm text-destructive">{errors.name}</p>
-          )}
+          {errors.name && <p className="survey-error">{errors.name}</p>}
         </div>
 
-        <div className="flex flex-col gap-2">
+        <div className="survey-field">
           <FieldLabel htmlFor="email" required>
             Email:
           </FieldLabel>
@@ -82,45 +81,40 @@ function MovieSurvey() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             aria-invalid={!!errors.email}
-            className="h-10 border-slate-200 bg-white"
+            className="survey-input"
           />
-          {errors.email && (
-            <p className="text-sm text-destructive">{errors.email}</p>
-          )}
+          {errors.email && <p className="survey-error">{errors.email}</p>}
         </div>
 
-        <div className="flex flex-col gap-3">
-          <p className="text-sm font-medium text-slate-800">
-            Choose your favorite movie:
-          </p>
-          <RadioGroup value={movie} onValueChange={setMovie} className="gap-3">
+        <div className="survey-field survey-field--movies">
+          <p className="survey-label">Choose your favorite movie:</p>
+          <RadioGroup
+            value={movie}
+            onValueChange={setMovie}
+            className="survey-movie-list"
+          >
             {movies.map((item) => (
-              <div key={item.title} className="flex items-center gap-3">
+              <div key={item.title} className="survey-movie-option">
                 <RadioGroupItem
                   value={item.title}
                   id={item.title}
-                  className="shrink-0 border-slate-300"
+                  className="survey-movie-radio"
                 />
-                <Label
-                  htmlFor={item.title}
-                  className="flex cursor-pointer flex-col items-start gap-0.5 leading-normal font-normal"
-                >
-                  <span className="font-medium text-slate-800">
+                <Label htmlFor={item.title} className="survey-movie-label">
+                  <span className="survey-movie-title">
                     {item.title} ({item.year})
                   </span>
-                  <span className="text-sm font-normal text-slate-500">
+                  <span className="survey-movie-director">
                     Director: {item.director}
                   </span>
                 </Label>
               </div>
             ))}
           </RadioGroup>
-          {errors.movie && (
-            <p className="text-sm text-destructive">{errors.movie}</p>
-          )}
+          {errors.movie && <p className="survey-error">{errors.movie}</p>}
         </div>
 
-        <div className="flex flex-col gap-2">
+        <div className="survey-field">
           <FieldLabel htmlFor="comment">Movie review:</FieldLabel>
           <Textarea
             id="comment"
@@ -128,28 +122,23 @@ function MovieSurvey() {
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             aria-invalid={!!errors.comment}
-            className="min-h-32 resize-y border-slate-200 bg-white"
+            className="survey-textarea"
           />
-          {errors.comment && (
-            <p className="text-sm text-destructive">{errors.comment}</p>
-          )}
+          {errors.comment && <p className="survey-error">{errors.comment}</p>}
         </div>
 
-        <div className="mt-2 flex items-center justify-between border-t border-slate-200 pt-5">
+        <div className="survey-actions">
           <Button
             type="button"
             variant="outline"
             onClick={handleReset}
-            className="border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+            className="survey-reset-btn"
           >
-            <RotateCcw className="size-4" />
+            <RotateCcw className="survey-icon" />
             Reset
           </Button>
-          <Button
-            type="submit"
-            className="bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:from-purple-700 hover:to-blue-700"
-          >
-            <Send className="size-4" />
+          <Button type="submit" className="survey-submit-btn">
+            <Send className="survey-icon" />
             Submit survey
           </Button>
         </div>
@@ -157,44 +146,38 @@ function MovieSurvey() {
     </SurveyCard>
   ) : (
     <SurveyCard>
-      <div className="flex flex-col gap-4 p-6">
-        <div className="rounded-lg border border-green-200 bg-green-50 p-5">
-          <div className="mb-5 flex items-center gap-2 text-green-800">
-            <CircleCheck className="size-5 shrink-0 text-green-600" />
-            <p className="font-semibold">Survey submitted successfully!</p>
+      <div className="survey-success">
+        <div className="survey-success-box">
+          <div className="survey-success-header">
+            <CircleCheck className="survey-success-icon" />
+            <p className="survey-success-title">Survey submitted successfully!</p>
           </div>
 
-          <div className="space-y-3 text-sm">
-            <div className="grid grid-cols-[140px_1fr] gap-2">
-              <span className="text-slate-500">name:</span>
-              <span className="text-slate-900">{name}</span>
+          <div className="survey-success-details">
+            <div className="survey-success-row">
+              <span className="survey-success-label">name:</span>
+              <span className="survey-success-value">{name}</span>
             </div>
-            <div className="grid grid-cols-[140px_1fr] gap-2">
-              <span className="text-slate-500">Email:</span>
-              <span className="text-slate-900">{email}</span>
+            <div className="survey-success-row">
+              <span className="survey-success-label">Email:</span>
+              <span className="survey-success-value">{email}</span>
             </div>
-            <div className="grid grid-cols-[140px_1fr] gap-2">
-              <span className="text-slate-500">Selected movie:</span>
-              <span className="font-medium text-purple-600">{movie}</span>
+            <div className="survey-success-row">
+              <span className="survey-success-label">Selected movie:</span>
+              <span className="survey-success-movie">{movie}</span>
             </div>
 
-            <hr className="border-green-200" />
+            <hr className="survey-success-divider" />
 
-            <div className="grid grid-cols-[140px_1fr] gap-2">
-              <span className="text-slate-500">comment:</span>
-              <div className="rounded-md border border-slate-200 bg-white px-3 py-2 text-slate-900">
-                {comment}
-              </div>
+            <div className="survey-success-row">
+              <span className="survey-success-label">comment:</span>
+              <div className="survey-success-comment">{comment}</div>
             </div>
           </div>
         </div>
 
-        <Button
-          type="button"
-          onClick={handleReset}
-          className="w-full bg-slate-900 text-white hover:bg-slate-800"
-        >
-          <RotateCcw className="size-4" />
+        <Button type="button" onClick={handleReset} className="survey-new-btn">
+          <RotateCcw className="survey-icon" />
           Take a new survey.
         </Button>
       </div>
