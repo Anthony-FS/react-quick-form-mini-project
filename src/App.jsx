@@ -1,5 +1,5 @@
 import './App.css'
-import MovieSurvey from './components/ui/moviesurvey.jsx'
+import MovieSurvey from './components/MovieSurvey.jsx'
 
 
 function App() {
