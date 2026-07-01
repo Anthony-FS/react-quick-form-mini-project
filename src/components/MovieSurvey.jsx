@@ -7,31 +7,7 @@ import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import SurveyCard from "@/components/SurveyCard"
 import movies from "@/data/movies"
-
-function validateForm({ name, email, movie, comment }) {
-  const errors = {}
-
-  if (!name.trim()) {
-    errors.name = "Please enter your name."
-  }
-
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-  if (!email.trim()) {
-    errors.email = "Please enter your email."
-  } else if (!emailRegex.test(email)) {
-    errors.email = "Please enter a valid email address."
-  }
-
-  if (!movie) {
-    errors.movie = "Please select a movie."
-  }
-
-  if (!comment.trim()) {
-    errors.comment = "Please enter your review."
-  }
-
-  return errors
-}
+import validateForm from "@/utils/validation"
 
 function FieldLabel({ htmlFor, children, required = false }) {
   return (
