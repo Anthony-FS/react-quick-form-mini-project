@@ -20,17 +20,29 @@ function FieldLabel({ htmlFor, children, required = false }) {
 }
 
 function MovieSurvey() {
-  const [name, setName] = useState("")
-  const [email, setEmail] = useState("")
-  const [movie, setMovie] = useState("")
-  const [comment, setComment] = useState("")
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    movie: "",
+    comment: "",
+  })
   const [errors, setErrors] = useState({})
   const [submitSuccess, setSubmitSuccess] = useState(false)
+
+  const handleChange = (eOrField, value) => {
+    if (typeof eOrField === "string") {
+      setFormData((prev) => ({ ...prev, [eOrField]: value }))
+      return
+    }
+
+    const { name, value: fieldValue } = eOrField.target
+    setFormData((prev) => ({ ...prev, [name]: fieldValue }))
+  }
 
   const handleSubmit = (e) => {
     e.preventDefault()
 
-    const validationErrors = validateForm({ name, email, movie, comment })
+    const validationErrors = validateForm(formData)
 
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors)
@@ -39,17 +51,21 @@ function MovieSurvey() {
 
     setErrors({})
     setSubmitSuccess(true)
-    console.log({ name, email, movie, comment })
+    console.log(formData)
   }
 
   const handleReset = () => {
-    setName("")
-    setEmail("")
-    setMovie("")
-    setComment("")
+    setFormData({
+      name: "",
+      email: "",
+      movie: "",
+      comment: "",
+    })
     setErrors({})
     setSubmitSuccess(false)
   }
+
+  const { name, email, movie, comment } = formData
 
   return !submitSuccess ? (
     <SurveyCard>
@@ -60,10 +76,11 @@ function MovieSurvey() {
           </FieldLabel>
           <Input
             id="name"
+            name="name"
             type="text"
             placeholder="Please enter your name."
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={handleChange}
             aria-invalid={!!errors.name}
             className="survey-input"
           />
@@ -76,10 +93,11 @@ function MovieSurvey() {
           </FieldLabel>
           <Input
             id="email"
+            name="email"
             type="email"
             placeholder="example@email.com"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={handleChange}
             aria-invalid={!!errors.email}
             className="survey-input"
           />
@@ -90,7 +108,7 @@ function MovieSurvey() {
           <p className="survey-label">Choose your favorite movie:</p>
           <RadioGroup
             value={movie}
-            onValueChange={setMovie}
+            onValueChange={(value) => handleChange("movie", value)}
             className="survey-movie-list"
           >
             {movies.map((item) => (
@@ -118,9 +136,10 @@ function MovieSurvey() {
           <FieldLabel htmlFor="comment">Movie review:</FieldLabel>
           <Textarea
             id="comment"
+            name="comment"
             placeholder="Type your comment here..."
             value={comment}
-            onChange={(e) => setComment(e.target.value)}
+            onChange={handleChange}
             aria-invalid={!!errors.comment}
             className="survey-textarea"
           />

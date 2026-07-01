@@ -25,17 +25,18 @@
   color: #ef4444;
 }
 
-.survey-input {
-  height: 2.5rem;
+.survey-control {
   border-color: #e2e8f0;
   background-color: #fff;
+}
+
+.survey-input {
+  height: 2.5rem;
 }
 
 .survey-textarea {
   min-height: 8rem;
   resize: vertical;
-  border-color: #e2e8f0;
-  background-color: #fff;
 }
 
 .survey-error {
@@ -75,7 +76,6 @@
 
 .survey-movie-director {
   font-size: 0.875rem;
-  font-weight: 400;
   color: #64748b;
 }
 
