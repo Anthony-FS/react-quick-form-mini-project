@@ -1,12 +1,7 @@
-import './App.css'
+import MovieSurvey from "./components/moviesurvey.jsx"
 
 function App() {
-
-  return (
-    <>
-      
-    </>
-  )
+  return <MovieSurvey />
 }
 
 export default App
